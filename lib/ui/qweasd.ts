@@ -98,7 +98,7 @@ export const init_qweasd = (
 
     qweasd_style_sheet.insertRule(`.eerth-qweasd-wrap{position:absolute;bottom:0;right:0;margin:${gap_size}px;width:${wrp_size}px;display:flex;flex-wrap:wrap;gap:${gap_size}px}`)
 
-    qweasd_style_sheet.insertRule(`.eerth-qweasd-char{width:${btn_size}px;height:${btn_size}px;padding:${gap_size}px ${gap_size * 1.5}px;display:flex;align-items:baseline;font:1rem/1rem sans-serif;border:1px solid #fff7;box-shadow:1px 1px 4px #0007;backdrop-filter:blur(8px);border-radius:8px;box-sizing:border-box;user-select:none;touch-action:none;-webkit-user-select:none;-webkit-touch-callout:none;& span{font:1.5rem/1rem monospace}}`)
+    qweasd_style_sheet.insertRule(`.eerth-qweasd-char{width:${btn_size}px;height:${btn_size}px;padding:${gap_size}px ${gap_size * 1.5}px;display:flex;align-items:baseline;font:1rem/1rem sans-serif;border:1px solid #fff3;box-shadow:1px 1px 2px #0007;backdrop-filter:blur(8px);border-radius:8px;box-sizing:border-box;user-select:none;touch-action:none;-webkit-user-select:none;-webkit-touch-callout:none;& span{font:1.5rem/1rem monospace}}`)
 
     document.adoptedStyleSheets.push(qweasd_style_sheet)
   }
