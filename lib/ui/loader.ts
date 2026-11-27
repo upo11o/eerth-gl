@@ -1,11 +1,11 @@
-import { hoop } from "eerth-gl/animate"
+import { IOTA, TAU } from "../math"
+import { hoop } from "../animate"
 import { h } from "./h"
-import { IOTA, TAU } from "eerth-gl/math"
 
 
 export const new_loader = (
   label: string,
-  freq: number,
+  freq = 500,
   container = document.body,
   style = "",
 ) => {
@@ -13,7 +13,7 @@ export const new_loader = (
   const center = size >> 1
   const radius = center - 2
 
-  const loader = h("div", { style: "width:fit-content;display:flex;flex-direction:column;justify-content: center;align-items:center;gap:16px;" + style })
+  const loader = h("div", { style: "width:fit-content;display:flex;flex-direction:column;align-items:center;gap:16px;" + style })
   const text = h("label", null, label)
   const canvas = h("canvas", { style: `width:${size}px;height:${size}px` })
   canvas.width = canvas.height = size

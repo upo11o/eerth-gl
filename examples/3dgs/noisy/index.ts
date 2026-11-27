@@ -12,13 +12,12 @@ import frag_src from "./frag.glsl"
 
 
 declare const canvas: HTMLCanvasElement
-canvas.style.imageRendering = "pixelated"
 
-canvas.style.position = "absolute"
-canvas.style.bottom = "0"
-canvas.style.left = "0"
-canvas.style.width = "800px"
-canvas.style.height = "800px"
+// canvas.style.position = "absolute"
+// canvas.style.bottom = "0"
+// canvas.style.left = "0"
+// canvas.style.width = "800px"
+// canvas.style.height = "800px"
 
 const gl = canvas.getContext("webgl2", {
   alpha:     false,
@@ -535,10 +534,10 @@ requestAnimationFrame(frame)
 const pr = min(2, devicePixelRatio)
 
 const resize = () => {
-  camera.width  = canvas.width  = 800 * pr | 0
-  camera.height = canvas.height = 800 * pr | 0
-  // camera.width  = canvas.width  = innerWidth  * pr | 0
-  // camera.height = canvas.height = innerHeight * pr | 0
+  // camera.width  = canvas.width  = 800 * pr | 0
+  // camera.height = canvas.height = 800 * pr | 0
+  camera.width  = canvas.width  = innerWidth  * pr | 0
+  camera.height = canvas.height = innerHeight * pr | 0
   camera_set_perspective_projection(camera)
   gl.viewport(0, 0, camera.width, camera.height)
   gl.uniform2f(gs.uniforms.viewport, camera.width, camera.height)

@@ -196,7 +196,7 @@ const draw = () => {
 }
 
 const request_draw = () => {
-  if (drawing) return
+  if (drawing || draw_splats_num === 0) return
   drawing = true
   requestAnimationFrame(draw)
 }

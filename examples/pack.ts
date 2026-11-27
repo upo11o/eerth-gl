@@ -84,7 +84,7 @@ bind_ubo(gl, ubo, pack.id)
 //////// PACK GEOMETRY
 ///////
 
-init_printer(null, "margin: 8px")
+init_printer(document.body, "margin: 8px")
 
 const pack_vao = gl.createVertexArray()
 gl.bindVertexArray(pack_vao)

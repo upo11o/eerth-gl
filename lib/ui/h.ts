@@ -51,20 +51,17 @@ const traverse_attributes = (node: HTMLElement | DocumentFragment, attributes?: 
       continue
     }
     else if (is_primitive(value)) {
-      node.setAttribute(key, `${value}`)
+      node.setAttribute(key, value)
     }
     else if (value instanceof Function) {
       // @ts-ignore
       node[key] = value
     }
     else if (key === "style") {
-      node.setAttribute(key, Object.entries(value).map(map_style_entries).join(";"))
+      node.setAttribute(key, Object.entries(value).map(e => e[0] + ":" + e[1]).join(";"))
     }
   }
 }
-
-
-const map_style_entries = (e: [key: string, value: string]) => e[0] + ":" + e[1]
 
 
 const traverse_children = (
