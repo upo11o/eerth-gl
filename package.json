@@ -35,12 +35,12 @@
     "get-https": "mkdir https && openssl req -x509 -newkey rsa:4096 -keyout https/key -out https/cert -days 9999 -nodes -subj /CN=localhost"
   },
   "devDependencies": {
-    "@stylistic/eslint-plugin": "^5.10.0",
-    "@types/bun": "^1.4.4",
+    "@stylistic/eslint-plugin": "^6.0.1",
+    "@types/bun": "^1.4.5",
     "@types/webxr": "^0.5.24",
-    "@typescript-eslint/parser": "^8.72.1",
+    "@typescript-eslint/parser": "^8.74.0",
     "esbuild": "^0.28.2",
-    "eslint": "^10.13.0",
+    "eslint": "^10.15.0",
     "typescript": "^6.0.3"
   }
 }
