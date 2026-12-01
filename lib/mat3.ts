@@ -1,3 +1,4 @@
+import type { NumberArray } from "./types"
 import { cos, sin } from "./math"
 
 
@@ -7,18 +8,22 @@ const id_mat3 = new Float32Array([
   0, 0, 1,
 ])
 
-export const new_mat3 = (from = id_mat3): Float32Array<ArrayBuffer> => new Float32Array(from)
+export const new_mat3 = (from: NumberArray = id_mat3): Float32Array => new Float32Array(from)
 
-export const new_mat3_from_buffer = (buf: ArrayBuffer, byte_offset: number): Float32Array<ArrayBuffer> => new Float32Array(buf, byte_offset, 9)
+export const new_mat3_from_buffer = (buf: ArrayBuffer, byte_offset: number): Float32Array => {
+  const m = new Float32Array(buf, byte_offset, 9)
+  mat3_identify(m)
+  return m
+}
 
-export const mat3_identify = (m: Float32Array): void => {
+export const mat3_identify = (m: NumberArray): void => {
   m.fill(0)
   m[0] = m[4] = m[8] = 1
 }
 
 
 export const mat3_from_axis_angle = (
-  m: Float32Array,
+  m: NumberArray,
   ax: number, ay: number, az: number,
   angle: number,
 ): void => {

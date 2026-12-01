@@ -1,3 +1,5 @@
+import type { TypedArray } from "./types"
+
 type glTF = {
   buffers:     { uri: string }[]
   bufferViews: {

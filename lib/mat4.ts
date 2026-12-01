@@ -1,3 +1,4 @@
+import type { NumberArray } from "./types"
 import { abs, cos, DEG2RAD, sin, sqrt, tan } from "./math"
 
 

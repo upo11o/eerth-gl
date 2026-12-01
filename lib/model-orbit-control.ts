@@ -1,3 +1,4 @@
+import type { NumberArray } from "./types"
 import { mat4_rot_gx, mat4_rot_ly } from "./mat4"
 import { clamp, IOTA } from "./math"
 

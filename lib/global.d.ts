@@ -3,24 +3,6 @@ declare module "*.glsl" {
   export default content
 }
 
-type Prettify<T> = { [K in keyof T]: T[K]} & {}
-
-type Tuple<T, N extends number, R extends T[] = []> = R["length"] extends N ? R : Tuple<T, N, [ T, ...R ]>
-
-type TypedArray =
-| Int8Array
-| Uint8Array
-| Uint8ClampedArray
-| Int16Array
-| Uint16Array
-| Int32Array
-| Uint32Array
-| Float16Array
-| Float32Array
-| Float64Array
-
-type NumberArray = number[] | TypedArray
-
 interface WebGLTexture           { WebGLTexture:           unknown }
 interface WebGLShader            { WebGLShader:            unknown }
 interface WebGLProgram           { WebGLProgram:           unknown }

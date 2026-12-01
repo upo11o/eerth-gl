@@ -1,3 +1,4 @@
+import type { NumberArray } from "./types"
 import { cos, IOTA, max, PI, sin, TAU } from "./math"
 import { new_vec3, vec3_clone, vec3_cross, vec3_lerp, vec3_mult_scalar, vec3_normalize, vec3_set, vec3_sub } from "./vec"
 

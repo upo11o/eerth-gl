@@ -1,3 +1,4 @@
+import type { NumberArray } from "./types"
 import { acos, atan2, clamp, cos, IOTA, sin, sqrt } from "./math"
 import { new_vec3, vec3_set } from "./vec"
 

@@ -1,3 +1,4 @@
+import type { NumberArray } from "./types"
 import { cos, sin } from "./math"
 
 
@@ -21,7 +22,7 @@ const mat3x4t_id = new Float32Array([
   0, 0, 1, 0,
 ])
 
-export const new_mat3x4t = (from: Float32Array = mat3x4t_id): Float32Array => new Float32Array(from)
+export const new_mat3x4t = (from: NumberArray = mat3x4t_id): Float32Array => new Float32Array(from)
 
 export const new_mat3x4t_from_buffer = (buf: ArrayBuffer, byte_offset: number): Float32Array => {
   const m = new Float32Array(buf, byte_offset, 12)
@@ -29,61 +30,61 @@ export const new_mat3x4t_from_buffer = (buf: ArrayBuffer, byte_offset: number): 
   return m
 }
 
-export const mat3x4t_identify = (m: Float32Array): void => {
+export const mat3x4t_identify = (m: NumberArray): void => {
   m.fill(0)
   m[0] = m[5] = m[10] = 1
 }
 
-export const mat3x4t_copy = (m: Float32Array, target: Float32Array): void => {
+export const mat3x4t_copy = (m: NumberArray, target: Float32Array): void => {
   target.set(m)
 }
 
 //////// POSITION
 ///////
 
-export const mat3x4t_set_pos = (m: Float32Array, x: number, y: number, z: number): void => {
+export const mat3x4t_set_pos = (m: NumberArray, x: number, y: number, z: number): void => {
   m[3] = x; m[7] = y; m[11] = z
 }
 
 /** movement along global XYZ-axises */
-export const mat3x4t_movg = (m: Float32Array, x: number, y: number, z: number): void => {
+export const mat3x4t_movg = (m: NumberArray, x: number, y: number, z: number): void => {
   m[3] += x; m[7] += y; m[11] += z
 }
 
 /** movement along global X-axis */
-export const mat3x4t_mov_gx = (m: Float32Array, dx: number): void => {
+export const mat3x4t_mov_gx = (m: NumberArray, dx: number): void => {
   m[3] += dx
 }
 
 /** movement along global Y-axis */
-export const mat3x4t_mov_gy = (m: Float32Array, dy: number): void => {
+export const mat3x4t_mov_gy = (m: NumberArray, dy: number): void => {
   m[7] += dy
 }
 
 /** movement along global Z-axis */
-export const mat3x4t_mov_gz = (m: Float32Array, dz: number): void => {
+export const mat3x4t_mov_gz = (m: NumberArray, dz: number): void => {
   m[11] += dz
 }
 
 /** movement along local XYZ-axises */
-export const mat3x4t_movl = (m: Float32Array, x: number, y: number, z: number): void => {
+export const mat3x4t_movl = (m: NumberArray, x: number, y: number, z: number): void => {
   m[3]  += x * m[0] + y * m[1] + z * m[2]
   m[7]  += x * m[4] + y * m[5] + z * m[6]
   m[11] += x * m[8] + y * m[9] + z * m[10]
 }
 
 /** movement along local X-axis */
-export const mat3x4t_mov_lx = (m: Float32Array, x: number): void => {
+export const mat3x4t_mov_lx = (m: NumberArray, x: number): void => {
   m[3] += x * m[0]; m[7] += x * m[4]; m[11] += x * m[8]
 }
 
 /** movement along local Y-axis */
-export const mat3x4t_mov_ly = (m: Float32Array, y: number): void => {
+export const mat3x4t_mov_ly = (m: NumberArray, y: number): void => {
   m[3] += y * m[1]; m[7] += y * m[5]; m[11] += y * m[9]
 }
 
 /** movement along local Z-axis */
-export const mat3x4t_mov_lz = (m: Float32Array, z: number): void => {
+export const mat3x4t_mov_lz = (m: NumberArray, z: number): void => {
   m[3] += z * m[2]; m[7] += z * m[6]; m[11] += z * m[10]
 }
 
@@ -91,31 +92,31 @@ export const mat3x4t_mov_lz = (m: Float32Array, z: number): void => {
 ///////
 
 /** uniform local scale */
-export const mat3x4t_scl = (m: Float32Array, s: number): void => {
+export const mat3x4t_scl = (m: NumberArray, s: number): void => {
   m[0] *= s; m[4] *= s; m[8]  *= s
   m[1] *= s; m[5] *= s; m[9]  *= s
   m[2] *= s; m[6] *= s; m[10] *= s
 }
 
 /** scale along local XYZ-axises */
-export const mat3x4t_scl_xyz = (m: Float32Array, x: number, y: number, z: number): void => {
+export const mat3x4t_scl_xyz = (m: NumberArray, x: number, y: number, z: number): void => {
   m[0] *= x; m[4] *= x; m[8]  *= x
   m[1] *= y; m[5] *= y; m[9]  *= y
   m[2] *= z; m[6] *= z; m[10] *= z
 }
 
 /** scale along local X-axis */
-export const mat3x4t_scl_x = (m: Float32Array, s: number): void => {
+export const mat3x4t_scl_x = (m: NumberArray, s: number): void => {
   m[0] *= s; m[4] *= s; m[8] *= s
 }
 
 /** scale along local Y-axis */
-export const mat3x4t_scl_y = (m: Float32Array, s: number): void => {
+export const mat3x4t_scl_y = (m: NumberArray, s: number): void => {
   m[1] *= s; m[5] *= s; m[9] *= s
 }
 
 /** scale along local Z-axis */
-export const mat3x4t_scl_z = (m: Float32Array, s: number): void => {
+export const mat3x4t_scl_z = (m: NumberArray, s: number): void => {
   m[2] *= s; m[6] *= s; m[10] *= s
 }
 
@@ -124,7 +125,7 @@ export const mat3x4t_scl_z = (m: Float32Array, s: number): void => {
 ///////
 
 /** local rotation around local X-axis */
-export const mat3x4t_rot_lx = (m: Float32Array, a: number): void => {
+export const mat3x4t_rot_lx = (m: NumberArray, a: number): void => {
   const
     c = cos(a),
     s = sin(a),
@@ -136,7 +137,7 @@ export const mat3x4t_rot_lx = (m: Float32Array, a: number): void => {
 }
 
 /** local rotation around local Y-axis */
-export const mat3x4t_rot_ly = (m: Float32Array, a: number): void => {
+export const mat3x4t_rot_ly = (m: NumberArray, a: number): void => {
   const
     c = cos(a),
     s = sin(a),
@@ -148,7 +149,7 @@ export const mat3x4t_rot_ly = (m: Float32Array, a: number): void => {
 }
 
 /** local rotation around local Z-axis */
-export const mat3x4t_rot_lz = (m: Float32Array, a: number): void => {
+export const mat3x4t_rot_lz = (m: NumberArray, a: number): void => {
   const
     c = cos(a),
     s = sin(a),
@@ -160,7 +161,7 @@ export const mat3x4t_rot_lz = (m: Float32Array, a: number): void => {
 }
 
 /** local rotation around global X-axis */
-export const mat3x4t_rot_gx = (m: Float32Array, a: number): void => {
+export const mat3x4t_rot_gx = (m: NumberArray, a: number): void => {
   const
     c = cos(a),
     s = sin(a),
@@ -172,7 +173,7 @@ export const mat3x4t_rot_gx = (m: Float32Array, a: number): void => {
 }
 
 /** local rotation around global Y-axis */
-export const mat3x4t_rot_gy = (m: Float32Array, a: number): void => {
+export const mat3x4t_rot_gy = (m: NumberArray, a: number): void => {
   const
     c = cos(a),
     s = sin(a),
@@ -184,7 +185,7 @@ export const mat3x4t_rot_gy = (m: Float32Array, a: number): void => {
 }
 
 /** local rotation around global Z-axis */
-export const mat3x4t_rot_gz = (m: Float32Array, a: number): void => {
+export const mat3x4t_rot_gz = (m: NumberArray, a: number): void => {
   const
     c = cos(a),
     s = sin(a),
@@ -196,24 +197,25 @@ export const mat3x4t_rot_gz = (m: Float32Array, a: number): void => {
 }
 
 const mat3x4t_rotg_component = (
-  m: Float32Array, i0: number, i1: number, i2: number,
-  kx: number, ky: number, kz: number,
+  m: NumberArray,
+  i0: number, i1: number, i2: number,
+  vx: number, vy: number, vz: number,
   c: number, s: number, t: number,
 ): void => {
   const x = m[i0], y = m[i1], z = m[i2]
-  const dot = kx * x + ky * y + kz * z
-  m[i0] = x * c + (ky * z - kz * y) * s + kx * dot * t
-  m[i1] = y * c + (kz * x - kx * z) * s + ky * dot * t
-  m[i2] = z * c + (kx * y - ky * x) * s + kz * dot * t
+  const dot = vx * x + vy * y + vz * z
+  m[i0] = x * c + (vy * z - vz * y) * s + vx * dot * t
+  m[i1] = y * c + (vz * x - vx * z) * s + vy * dot * t
+  m[i2] = z * c + (vx * y - vy * x) * s + vz * dot * t
 }
 
 /** local rotation around an arbitrary global axis (must be a unit vector) */
-export const mat3x4t_rot_gaxis = (m: Float32Array, axis: Float32Array, a: number): void => {
-  const kx = axis[0], ky = axis[1], kz = axis[2]
+export const mat3x4t_rot_gaxis = (m: NumberArray, axis: NumberArray, a: number): void => {
+  const vx = axis[0], vy = axis[1], vz = axis[2]
   const c = cos(a), s = sin(a), t = 1 - c
-  mat3x4t_rotg_component(m, 0, 4,  8, kx, ky, kz, c, s, t)
-  mat3x4t_rotg_component(m, 1, 5,  9, kx, ky, kz, c, s, t)
-  mat3x4t_rotg_component(m, 2, 6, 10, kx, ky, kz, c, s, t)
+  mat3x4t_rotg_component(m, 0, 4,  8, vx, vy, vz, c, s, t)
+  mat3x4t_rotg_component(m, 1, 5,  9, vx, vy, vz, c, s, t)
+  mat3x4t_rotg_component(m, 2, 6, 10, vx, vy, vz, c, s, t)
 }
 
 
@@ -221,7 +223,7 @@ export const mat3x4t_rot_gaxis = (m: Float32Array, axis: Float32Array, a: number
 ///////
 
 /** T = A • B */
-export const mat3x4t_mult = (a: Float32Array, b: Float32Array, t = a): void => {
+export const mat3x4t_mult = (a: NumberArray, b: NumberArray, t = a): void => {
   const a00 = a[0], a01 = a[1], a02 = a[2],  a03 = a[3]
   const a10 = a[4], a11 = a[5], a12 = a[6],  a13 = a[7]
   const a20 = a[8], a21 = a[9], a22 = a[10], a23 = a[11]

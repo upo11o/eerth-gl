@@ -1,3 +1,5 @@
+import type { NumberArray } from "./types"
+
 export const random = Math.random
 export const min    = Math.min
 export const max    = Math.max

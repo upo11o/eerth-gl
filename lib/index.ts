@@ -20,3 +20,5 @@ export * from "./texture-view"
 export * from "./uniform-grid-2d"
 export * from "./uniform-grid-3d"
 export * from "./vec"
+
+export * from "./types"

@@ -1,3 +1,4 @@
+import type { NumberArray } from "./types"
 import { acos, cos, min, sin, sqrt } from "./math"
 import { noop } from "./helpers"
 import { vec4_dot } from "./vec"

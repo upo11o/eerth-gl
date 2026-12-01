@@ -1,3 +1,4 @@
+import type { TypedArray } from "./types"
 import { fract } from "./math"
 
 
