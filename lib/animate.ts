@@ -3,7 +3,7 @@ import { clamp, floor, max, min } from "./math"
 
 
 const next = requestAnimationFrame
-const stop = cancelAnimationFrame
+const cancel = cancelAnimationFrame
 
 /** one way once animation. returns animation stopper */
 export const wink = <T>(
@@ -30,7 +30,7 @@ export const wink = <T>(
 
   let id = next(tick)
 
-  return () => { active = false; stop(id) }
+  return () => { active = false; cancel(id) }
 }
 
 
@@ -64,7 +64,7 @@ export const hoop = <T>(
 
   let id = next(tick)
 
-  return () => { active = false; stop(id) }
+  return () => { active = false; cancel(id) }
 }
 
 
@@ -118,5 +118,5 @@ export const yoyo = <T>(
   let id = next(tick)
   onstart(object)
 
-  return () => { active = false; stop(id) }
+  return () => { active = false; cancel(id) }
 }

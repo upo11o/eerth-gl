@@ -4,7 +4,7 @@ import { h } from "./h"
 export const qweasd_down_event  = "eerth-qweasd-down-event"
 export const qweasd_up_event    = "eerth-qweasd-up-event"
 export const qweasd_shift_event = "eerth-qweasd-shift-event"
-export const qweasd_clear_event = "eerth-qweasd-clear"
+export const qweasd_clear_event = "eerth-qweasd-clear-event"
 
 const new_ev = <T extends string | boolean>(type: string, detail?: T) => new CustomEvent(type, { detail })
 
@@ -54,7 +54,7 @@ const new_char_btn = (
 let qweasd_style_sheet: CSSStyleSheet
 
 export const init_qweasd = (
-  container?: HTMLElement | null,
+  container = document.body,
   style?: string,
 ): HTMLDivElement => {
 
@@ -64,9 +64,9 @@ export const init_qweasd = (
   const emp_size = btn_size * 1.125
   const wrp_size = btn_size * 3 + gap_size * 3 + sft_size
 
-  const qweasd = h("div", { class: "eerth-qweasd-wrap", style })
+  const wrap = h("div", { class: "eerth-qweasd-wrap", style })
 
-  const check = h("span", { style: "color:#3b3;visibility:hidden" }, "🔥")
+  const check = h("span", { style: "visibility:hidden" }, "🔥")
   const shift = h("div", {
     onpointerdown: (e: PointerEvent) => {
       if (e.button !== 0) return
@@ -82,7 +82,7 @@ export const init_qweasd = (
     style: `width:${sft_size}px`,
   }, "shift ", check)
 
-  qweasd.append(
+  wrap.append(
     h("div", { style: `width:${emp_size}px` }),
     new_char_btn("Q", "↓", "#3a3", q_down, q_up),
     new_char_btn("W", "↑", "#57f", w_down, w_up),
@@ -98,17 +98,17 @@ export const init_qweasd = (
 
     qweasd_style_sheet.insertRule(`.eerth-qweasd-wrap{position:absolute;bottom:0;right:0;margin:${gap_size}px;width:${wrp_size}px;display:flex;flex-wrap:wrap;gap:${gap_size}px}`)
 
-    qweasd_style_sheet.insertRule(`.eerth-qweasd-char{width:${btn_size}px;height:${btn_size}px;padding:${gap_size}px ${gap_size * 1.5}px;display:flex;align-items:baseline;font:1rem/1rem sans-serif;border:1px solid #fff3;box-shadow:1px 1px 2px #0007;backdrop-filter:blur(8px);border-radius:8px;box-sizing:border-box;user-select:none;touch-action:none;-webkit-user-select:none;-webkit-touch-callout:none;& span{font:1.5rem/1rem monospace}}`)
+    qweasd_style_sheet.insertRule(`.eerth-qweasd-char{width:${btn_size}px;height:${btn_size}px;padding:${gap_size}px ${gap_size * 1.5}px;display:flex;align-items:baseline;font:1rem/1rem sans-serif;color:#eee;border:1px solid #fff3;box-shadow:0 3px 3px -2px #0007;text-shadow:0 -1px #0003;backdrop-filter:blur(8px);border-radius:8px;box-sizing:border-box;user-select:none;touch-action:none;-webkit-user-select:none;-webkit-touch-callout:none;& span{font:1.5rem/1rem monospace;text-shadow:none}}`)
 
     document.adoptedStyleSheets.push(qweasd_style_sheet)
   }
 
-  ;(container ?? document.body).appendChild(qweasd)
+  container.appendChild(wrap)
 
   addEventListener("keydown", () => {
     dispatchEvent(clear_event)
-    qweasd.remove()
+    wrap.remove()
   }, { once: true })
 
-  return qweasd
+  return wrap
 }
