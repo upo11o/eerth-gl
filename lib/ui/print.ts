@@ -103,37 +103,28 @@ const clear_content = () => {
   last_line = null
 }
 
-const get_btn_style = (style: string) => ({
-  class: "eerth-printer-line eerth-printer-btn",
-  style: pre_style + style,
-})
-
+const create_btn = (label: string, style: string, onclick: () => void, callback: Function | null | undefined) => {
+  const btn = h("pre", { class: "eerth-printer-line eerth-printer-btn", style: pre_style + style })
+  btn.textContent = `[ ${label} ]`
+  callback ??= noop
+  btn.onclick = () => { onclick(); callback() }
+  printer.appendChild(btn)
+  return btn
+}
 
 /** appends button to printer's stack, that clears it, and returns button */
 export const printer_append_clear_btn = (label = "clear", callback?: Function | null, style = ""): HTMLPreElement => {
-  clear_btn ??= h("pre", get_btn_style(style))
-  clear_btn.textContent = `[ ${label} ]`
-  callback ??= noop
-  clear_btn.onclick = () => { printer_clear(); callback() }
-  printer.appendChild(clear_btn)
+  clear_btn ??= create_btn(label, style, printer_clear, callback)
   return clear_btn
 }
 /** appends button to printer's stack, that shows content stack, and returns button */
 export const printer_append_show_btn = (label = "show", callback?: Function | null, style = ""): HTMLPreElement => {
-  show_btn ??= h("pre", get_btn_style(style))
-  show_btn.textContent = `[ ${label} ]`
-  callback ??= noop
-  show_btn.onclick = () => { printer_show_content(); callback() }
-  printer.appendChild(show_btn)
+  show_btn ??= create_btn(label, style, printer_show_content, callback)
   return show_btn
 }
 /** appends button to printer's stack, that hides content stack, and returns button */
 export const printer_append_hide_btn = (label = "hide", callback?: Function | null, style = ""): HTMLPreElement => {
-  hide_btn ??= h("pre", get_btn_style(style))
-  hide_btn.textContent = `[ ${label} ]`
-  callback ??= noop
-  hide_btn.onclick = () => { printer_hide_content(); callback() }
-  printer.appendChild(hide_btn)
+  hide_btn ??= create_btn(label, style, printer_hide_content, callback)
   return hide_btn
 }
 
