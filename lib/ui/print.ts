@@ -44,15 +44,21 @@ export const printer_hide_content = () => {
 }
 
 /**
-creates holder of `pre` elements for each printed line and appends it to the container.
+creates `div` holder of `pre` elements for each printed line and appends it to the container.
 
 default printer style:
 ```css
-  position: absolute; top: 0; left: 0;
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
 ```
 default line style:
 ```css
-  width: fit-content; height: 20px; font: 16px/20px monospace;
+  width: fit-content;
+  font: 16px/20px monospace;
+  text-wrap: wrap;
 ```
 */
 export const init_printer = (
@@ -62,11 +68,17 @@ export const init_printer = (
   capacity = 10,
 ): HTMLDivElement => {
   if (printer) return printer
-  printer = h("div", { style: printer_style })
+  printer = h("div", { class: "eerth-printer", style: printer_style })
 
-  pre_style = "width:fit-content;height:20px;font:16px/20px monospace;" + line_style
-  lines_pool = new_ui_pool("pre", capacity, { style: pre_style })
+  pre_style = line_style
+  lines_pool = new_ui_pool("pre", capacity, { class: "eerth-printer-line", style: line_style })
   pre_diplay = lines_pool.list[0].style.display
+
+  const style_sheet = new CSSStyleSheet()
+  style_sheet.insertRule("div.eerth-printer{position:absolute;top:0;left:0;display:flex;flex-direction:column;}")
+  style_sheet.insertRule("pre.eerth-printer-line{width:fit-content;font:16px/20px monospace;text-wrap:wrap;}")
+  style_sheet.insertRule("pre.eerth-printer-btn{cursor:pointer;}")
+  document.adoptedStyleSheets.push(style_sheet)
 
   parent.appendChild(printer)
   return printer
@@ -91,10 +103,15 @@ const clear_content = () => {
   last_line = null
 }
 
+const get_btn_style = (style: string) => ({
+  class: "eerth-printer-line eerth-printer-btn",
+  style: pre_style + style,
+})
+
 
 /** appends button to printer's stack, that clears it, and returns button */
 export const printer_append_clear_btn = (label = "clear", callback?: Function | null, style = ""): HTMLPreElement => {
-  clear_btn ??= h("pre", { style: "cursor:pointer;" + pre_style + style })
+  clear_btn ??= h("pre", get_btn_style(style))
   clear_btn.textContent = `[ ${label} ]`
   callback ??= noop
   clear_btn.onclick = () => { printer_clear(); callback() }
@@ -103,7 +120,7 @@ export const printer_append_clear_btn = (label = "clear", callback?: Function | 
 }
 /** appends button to printer's stack, that shows content stack, and returns button */
 export const printer_append_show_btn = (label = "show", callback?: Function | null, style = ""): HTMLPreElement => {
-  show_btn ??= h("pre", { style: "cursor:pointer;" + pre_style + style })
+  show_btn ??= h("pre", get_btn_style(style))
   show_btn.textContent = `[ ${label} ]`
   callback ??= noop
   show_btn.onclick = () => { printer_show_content(); callback() }
@@ -112,7 +129,7 @@ export const printer_append_show_btn = (label = "show", callback?: Function | nu
 }
 /** appends button to printer's stack, that hides content stack, and returns button */
 export const printer_append_hide_btn = (label = "hide", callback?: Function | null, style = ""): HTMLPreElement => {
-  hide_btn ??= h("pre", { style: "cursor:pointer;" + pre_style + style })
+  hide_btn ??= h("pre", get_btn_style(style))
   hide_btn.textContent = `[ ${label} ]`
   callback ??= noop
   hide_btn.onclick = () => { printer_hide_content(); callback() }
@@ -126,7 +143,7 @@ let frame_last_update = 0
 /** appends fps meter to printer's stack,  */
 export const printer_append_fps_meter = (style = ""): HTMLPreElement => {
   if (fps_meter) return fps_meter
-  fps_meter = h("pre", { style: pre_style + style })
+  fps_meter = h("pre", { class: "eerth-printer-line", style: pre_style + style })
   printer.appendChild(fps_meter)
   return fps_meter
 }
